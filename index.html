@@ -77,7 +77,7 @@
       position: fixed;
       z-index: 40;
       right: max(2px, env(safe-area-inset-right));
-      top: 50%;
+      top: 68%;
       bottom: auto;
       transform: translateY(-50%);
       display: flex;
@@ -151,12 +151,7 @@
     .fab-copy small { margin-top: 3px; color: rgba(255, 255, 255, .7); font-size: 10px; }
 
     /* 窄屏收成圆形，避免挡住内容 */
-    @media (max-width: 480px) {
-      .fab { padding: 4px; gap: 0; }
-      .fab-copy { display: none; }
-      .fab-avatar { width: 38px; height: 38px; }
-      .fab-avatar img { width: 32px; height: 32px; }
-    }
+   
 
     @media (prefers-reduced-motion: reduce) {
       .fab,
@@ -693,15 +688,16 @@
 
       /* ---------- 客服：先选问题，再连接 ---------- */
       function servicePanel() {
-        return '<div class="sp-head">' +
+        return '<div class="sp-head"onclick="document.querySelector(\'button[data-connect]\').click()">' +
             '<span class="sp-avatar"><img src="assets/service.png" alt="客服"></span>' +
-            '<div><small>PLAYER SUPPORT</small><strong>玩家服务中心</strong></div>' +
-            '<b><i></i>在线</b>' +
-          '</div>' +
-          '<div class="sp-card">' +
-            '<div class="sp-avatar"><img src="assets/service.png" alt="客服"><i></i></div>' +
-            '<div class="sp-intro"><strong>玩家专属客服</strong><span><i></i> 当前在线 · 快速响应</span></div>' +
-          '</div>' +
+'<div><small>PLAYER SUPPORT</small><strong>玩家服务中心</strong></div>' +
+'<b><i></i>在线</b>' +
+'</div>' +
+'<div class="sp-card" onclick="document.querySelector(\'button[data-connect]\').click()">' +
+    '<div class="sp-avatar"><img src="assets/service.png" alt="客服"><i></i></div>' +
+    '<div class="sp-intro"><strong>玩家专属客服</strong><span><i></i> 当前在线 · 快速响应</span></div>' +
+'</div>' +
+
           '<div class="sp-msg"><span>客服消息</span><p>您好，欢迎来到玩家服务中心。请选择需要咨询的内容，我们将为您接入在线客服。</p></div>' +
           '<div class="sp-topics" role="group" aria-label="选择咨询类型">' +
             '<button type="button" data-topic="APP 下载"><span>↓</span>APP 下载</button>' +
